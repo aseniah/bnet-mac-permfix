@@ -89,6 +89,14 @@ If there is a new version, the app asks if you want it after it has opened Battl
 it downloads the new version from this page and uses it the next time you open it. You don't have to allow
 it in System Settings again. **Not Now** asks again after a day, and **Skip This Version** waits for a newer one.
 
+To check again the next time you open the app, without waiting a day, run this in Terminal:
+
+    defaults delete io.github.aseniah.bnet-mac-permfix lastUpdateCheck
+
+To be asked again about a version you skipped, run this too:
+
+    defaults delete io.github.aseniah.bnet-mac-permfix skippedVersion
+
 To turn the check off, run this in Terminal:
 
     defaults write io.github.aseniah.bnet-mac-permfix checkForUpdates -bool false
