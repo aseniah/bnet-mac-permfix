@@ -47,6 +47,16 @@ It needs macOS 13 or newer, and works on Apple silicon and Intel.
 If Battle.net is already open, the app only brings it to the front. The check runs when Battle.net
 starts, so quit it first.
 
+### Recommended: close Battle.net when you play
+
+In Battle.net, open **Settings > App** and set **On Game Launch** to **Exit Battle.net completely**.
+
+WoW leaves new files without the right permissions as you play. If Battle.net stays open, this app can't
+fix them. If it closes, open this app again when you want to switch games or play again, and the files are
+fixed before Battle.net checks them. That is usually quicker than waiting for a needless update.
+
+You can skip this if you rarely switch games.
+
 ## Why does my Mac warn me?
 
 The app isn't signed with a paid Apple certificate, so your Mac can't tell who made it. The warning
