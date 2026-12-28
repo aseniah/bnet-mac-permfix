@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "name": "World of Warcraft",
+      "products": ["wow*"],
+      "folders": ["_*_"],
+      "files": [".build.info"],
+      "ignore": ["*.txt", "*.log", "*.bin", ".DS_Store", "*.app"],
+      "mode": "777"
+    }
+  ]
+}
