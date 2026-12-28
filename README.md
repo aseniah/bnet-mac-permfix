@@ -1,6 +1,6 @@
 <img src="assets/icon.png" width="64" align="left" alt="" />
 
-# Bnet Permfix
+# Battle.net Permission Fix
 
 Stops Battle.net on a Mac from "updating" World of Warcraft when there is nothing to update.
 
@@ -32,8 +32,8 @@ This comes from testing one Mac, not from Blizzard, and Battle.net may change at
 
 ## Install
 
-1. [Download the app][mac]: under **Assets**, click the file that starts with `Bnet-Permfix`.
-2. Unzip it and move **Bnet Permfix** to your Applications folder.
+1. [Download the app][mac]: under **Assets**, click the file that starts with `bnet-mac-permfix`.
+2. Unzip it and move **Bnet Permission Fix** to your Applications folder.
 3. Open it. macOS blocks it the first time: [here is how to allow it](#allow-it-on-a-mac).
 4. Drag it to your Dock, and use it in place of Battle.net.
 
@@ -55,7 +55,7 @@ You allow it once for each version you download.
 
 1. Open the app. When macOS says it can't check it, click **Done**.
 2. Open **System Settings > Privacy & Security** and scroll down to Security.
-3. Next to the message about Bnet Permfix, click **Open Anyway**.
+3. Next to the message about Bnet Permission Fix, click **Open Anyway**.
 4. macOS asks once more. Click **Open Anyway** again. Careful: the highlighted button is a different one,
    Move to Trash.
 5. Enter your password or use Touch ID.
@@ -76,7 +76,7 @@ Apple's own steps are [here](https://support.apple.com/guide/mac-help/mh40616/ma
 
 To see what it would change without changing anything, run this in Terminal:
 
-    "/Applications/Bnet Permfix.app/Contents/MacOS/bnet-mac-permfix" --dry-run
+    "/Applications/Bnet Permission Fix.app/Contents/MacOS/bnet-mac-permfix" --dry-run
 
 ## Rules
 

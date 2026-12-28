@@ -25,6 +25,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" "dist/Bnet-Permfix-${GITHUB_REF_NAME#v}.zip"
+          gh release create "$GITHUB_REF_NAME" "dist/bnet-mac-permfix-${GITHUB_REF_NAME#v}.zip"
           --verify-tag --latest --generate-notes
-          --title "Bnet Permfix ${GITHUB_REF_NAME#v}"
+          --title "Bnet Permission Fix ${GITHUB_REF_NAME#v}"
