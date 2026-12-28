@@ -115,6 +115,8 @@ if dryRun || arguments.contains("--fix-only") { exit(0) }
 let before = fixers.mapValues { $0.snapshot() }
 let start = Date()
 openBattleNet()
+let updates = UpdatePrompt()
+updates?.check()
 
 // Other apps can rewrite files while Battle.net starts, so keep fixing until it has checked every game.
 var finished: Date?
@@ -122,10 +124,11 @@ while Date().timeIntervalSince(start) < 60 {
     if finished == nil {
         fixAll("fixed while Battle.net was starting:", quiet: true)
         let agent = AgentLog(since: start)
-        if !games.isEmpty, games.allSatisfy({ agent.checked($0.product) }) { finished = Date() }
+        if !games.isEmpty, games.allSatisfy({ agent.checked($0.product) }) { finished = Date(); updates?.ask() }
     } else if Date().timeIntervalSince(finished!) > 12 { break }            // an update starts a few seconds after the check
     Thread.sleep(forTimeInterval: 0.5)
 }
+updates?.ask()                                                              // also if the check is never seen: an update may fix that
 guard finished != nil else { log("result: unknown, Battle.net didn't check its games within a minute"); exit(0) }
 
 var agent = AgentLog(since: start)

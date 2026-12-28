@@ -116,4 +116,39 @@ final class PermfixCoreTests: XCTestCase {
         XCTAssertTrue(log.updateStarted("wowf")); XCTAssertFalse(log.updateFinished("wowf"))
         XCTAssertEqual(AgentLog.stamp(Date(timeIntervalSince1970: 0)), "1970-01-01 00:00:00")
     }
+
+    let updater = Updater(api: "https://example.com/latest", page: "https://example.com/releases")!
+
+    func release(_ tag: String, url: String? = nil, digest: String? = "sha256:AB") -> Data {
+        let name = "bnet-mac-permfix-\(tag.dropFirst()).zip"
+        let asset: [String: Any] = ["name": name, "browser_download_url": url ?? "https://example.com/releases/download/\(tag)/\(name)", "digest": digest ?? NSNull()]
+        return try! JSONSerialization.data(withJSONObject: ["tag_name": tag, "assets": [asset]])
+    }
+
+    func testFindsOnlyNewerVersions() throws {
+        let found = try updater.parse(release("v1.10.0"), current: "1.9.3")
+        XCTAssertEqual(found?.version, "1.10.0")
+        XCTAssertEqual(found?.page.absoluteString, "https://example.com/releases/tag/v1.10.0")
+        XCTAssertEqual(found?.sha256, "ab")
+        for current in ["1.10.0", "1.10.1", "2.0.0", "dev"] { XCTAssertNil(try updater.parse(release("v1.10.0"), current: current), current) }
+    }
+
+    func testRefusesUnexpectedReleases() {
+        XCTAssertThrowsError(try updater.parse(release("v2.0.0", url: "https://elsewhere.com/bnet-mac-permfix-2.0.0.zip"), current: "1.0.0"))
+        XCTAssertThrowsError(try updater.parse(release("v2.0.0", digest: nil), current: "1.0.0"))
+        XCTAssertThrowsError(try updater.parse(release("v2.0.0-beta"), current: "1.0.0"))
+        XCTAssertThrowsError(try updater.parse(Data(#"{"tag_name":"v2.0.0","assets":[]}"#.utf8), current: "1.0.0"))
+    }
+
+    func testBadDownloadLeavesTheAppAlone() throws {
+        try write("My.app/Contents/old", 0o644)
+        let app = URL(fileURLWithPath: root + "/My.app")
+        let update = try XCTUnwrap(updater.parse(release("v2.0.0"), current: "1.0.0"))
+        XCTAssertThrowsError(try Updater.check(Data("wrong".utf8), update))
+        XCTAssertThrowsError(try Updater.replace(app, with: Data("not a zip".utf8), version: "2.0.0"))
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: root), ["My.app"])
+        XCTAssertTrue(fm.fileExists(atPath: app.path + "/Contents/old"))
+        XCTAssertTrue(Updater.canReplace(app))
+        XCTAssertFalse(Updater.canReplace(URL(fileURLWithPath: "/private/var/x/AppTranslocation/y/d/My.app")))
+    }
 }

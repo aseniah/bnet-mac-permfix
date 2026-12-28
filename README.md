@@ -49,7 +49,7 @@ doesn't mean that something is wrong with it. All of the source code is here, an
 [GitHub](.github/workflows/release.yml) builds the downloads from it. You can also
 [build it yourself](#build). Only download the app from this page.
 
-You allow it once for each version you download.
+You only allow it once, unless you download a new version yourself.
 
 ### Allow it on a Mac
 
@@ -72,11 +72,21 @@ Apple's own steps are [here](https://support.apple.com/guide/mac-help/mh40616/ma
 - It doesn't change what is in any file, and it doesn't touch Battle.net or the game while they run.
 - It doesn't follow links, leave the game's folder, or change files that belong to another user.
 - It finds your games in Battle.net's own list, wherever they are installed.
-- It doesn't go online or send anything.
+- It asks GitHub once a day if there is a new version of itself, and sends nothing about you or your games.
 
 To see what it would change without changing anything, run this in Terminal:
 
     "/Applications/Bnet Permission Fix.app/Contents/MacOS/bnet-mac-permfix" --dry-run
+
+## Updates
+
+If there is a new version, the app asks if you want it after it has opened Battle.net. If you choose Update,
+it downloads the new version from this page and uses it the next time you open it. You don't have to allow
+it in System Settings again. **Not Now** asks again after a day, and **Skip This Version** waits for a newer one.
+
+To turn the check off, run this in Terminal:
+
+    defaults write io.github.aseniah.bnet-mac-permfix checkForUpdates -bool false
 
 ## Rules
 
@@ -131,8 +141,8 @@ Look at the end of `~/Library/Logs/bnet-mac-permfix.log`:
 
 ## Uninstall
 
-Delete the app, `~/Library/Application Support/bnet-mac-permfix` and
-`~/Library/Logs/bnet-mac-permfix.log`.
+Delete the app, `~/Library/Application Support/bnet-mac-permfix`,
+`~/Library/Logs/bnet-mac-permfix.log` and `~/Library/Preferences/io.github.aseniah.bnet-mac-permfix.plist`.
 
 ## Build
 

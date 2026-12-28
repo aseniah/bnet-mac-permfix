@@ -28,6 +28,8 @@ cat > "$app/Contents/Info.plist" <<P
 <key>CFBundleVersion</key><string>$version</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
+<key>UpdateAPI</key><string>https://api.github.com/repos/aseniah/bnet-mac-permfix/releases/latest</string>
+<key>UpdatePage</key><string>https://github.com/aseniah/bnet-mac-permfix/releases</string>
 </dict></plist>
 P
 plutil -lint -s "$app/Contents/Info.plist"
