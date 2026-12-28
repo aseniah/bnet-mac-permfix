@@ -109,10 +109,12 @@ func fixAll(_ label: String, quiet: Bool = false) {
     }
 }
 
-fixAll(dryRun ? "would fix" : "fixed")
-if dryRun || arguments.contains("--fix-only") { exit(0) }
+if dryRun || arguments.contains("--fix-only") { fixAll(dryRun ? "would fix" : "fixed"); exit(0) }
 
-let before = fixers.mapValues { $0.snapshot() }
+let before = ProgressWindow.show("Fixing file permissions…") {
+    fixAll("fixed")
+    return fixers.mapValues { $0.snapshot() }
+}
 let start = Date()
 openBattleNet()
 let updates = UpdatePrompt()
@@ -126,14 +128,14 @@ while Date().timeIntervalSince(start) < 60 {
         let agent = AgentLog(since: start)
         if !games.isEmpty, games.allSatisfy({ agent.checked($0.product) }) { finished = Date(); updates?.ask() }
     } else if Date().timeIntervalSince(finished!) > 12 { break }            // an update starts a few seconds after the check
-    Thread.sleep(forTimeInterval: 0.5)
+    ProgressWindow.pause(0.5)
 }
 updates?.ask()                                                              // also if the check is never seen: an update may fix that
 guard finished != nil else { log("result: unknown, Battle.net didn't check its games within a minute"); exit(0) }
 
 var agent = AgentLog(since: start)
 while Date().timeIntervalSince(start) < 1800, games.contains(where: { agent.updateStarted($0.product) && !agent.updateFinished($0.product) }) {
-    Thread.sleep(forTimeInterval: 5)
+    ProgressWindow.pause(5)
     agent = AgentLog(since: start)
 }
 for game in games {
