@@ -32,6 +32,9 @@ Files without those permissions keep appearing, because WoW and other apps don't
 
 This comes from testing one Mac, not from Blizzard, and Battle.net may change at any time.
 
+Mac players have [reported needless updates since at least 2020][thread]. This app is a stopgap: once
+Blizzard fixes it in Battle.net, you won't need it.
+
 ## Install
 
 1. [Download the app][mac]: under **Assets**, click the file that starts with `bnet-mac-permfix`.
@@ -160,3 +163,4 @@ trademarks of Blizzard Entertainment, Inc.
 
 [mac]: https://github.com/aseniah/bnet-mac-permfix/releases/latest
 [issues]: https://github.com/aseniah/bnet-mac-permfix/issues
+[thread]: https://us.forums.blizzard.com/en/wow/t/battlenet-constantly-updating/596989
