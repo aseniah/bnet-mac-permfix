@@ -13,6 +13,8 @@ macOS will warn you the first time you open it. [Here is what to do](#allow-it-o
 
 ## Is this your problem?
 
+<img src="assets/updating.png" width="305" alt="Battle.net showing Updating, and Initializing... please wait" />
+
 It probably is if Battle.net says it's updating WoW almost every time you open it, finishes in under a
 minute, and the game's version number stays the same.
 
