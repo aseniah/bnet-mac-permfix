@@ -1,4 +1,4 @@
-# Push a tag such as v1.0.0 to build the app and publish it.
+# Builds the app and publishes it when a tag such as v1.0.0 is pushed. tools/release.sh does that.
 name: Release
 
 on:
@@ -26,5 +26,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME" "dist/bnet-mac-permfix-${GITHUB_REF_NAME#v}.zip"
-          --verify-tag --latest --generate-notes
+          --verify-tag --latest --notes-file release-notes.md
           --title "Bnet Permission Fix ${GITHUB_REF_NAME#v}"
